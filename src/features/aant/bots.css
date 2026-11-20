@@ -1,0 +1,31 @@
+.aant-bot-roster {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  gap: clamp(6px, 2vw, 32px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.aant-bot-pose {
+  width: min(100%, 126px);
+}
+
+.aant-bot-pose svg { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aant-bot-pose svg {
+    animation: aant-lineup-float 4.8s ease-in-out var(--phase) infinite;
+  }
+  @keyframes aant-lineup-float {
+    50% { transform: translateY(-4px) rotate(2deg); }
+  }
+}
+
+@media (max-width: 560px) {
+  .aant-bot-roster { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 380px; }
+  .aant-bot-pose { width: min(100%, 89px); }
+}

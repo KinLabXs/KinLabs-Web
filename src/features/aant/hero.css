@@ -1,0 +1,93 @@
+.aant-hero {
+  padding-top: clamp(100px, 13vh, 144px);
+}
+
+.aant-hero-copy {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.aant-hero-title {
+  margin: 0;
+  color: var(--color-paper);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.aant-hero-lockup {
+  white-space: nowrap;
+}
+
+.aant-hero-character {
+  display: inline-block;
+  width: 0.95em;
+  height: auto;
+  vertical-align: -0.12em;
+}
+
+.aant-hero-description {
+  max-width: 58ch;
+  margin: 18px auto 0;
+  color: var(--color-muted);
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.55;
+}
+
+.aant-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.aant-hero-actions a:focus-visible {
+  outline: 2px solid var(--color-paper);
+  outline-offset: 4px;
+}
+
+.aant-hero-actions .aant-hero-demo-link {
+  border-color: transparent;
+  background: #292929;
+}
+
+.aant-hero-actions .aant-hero-demo-link:hover {
+  background: #373737;
+  color: var(--color-paper);
+}
+
+.aant-hero-preview {
+  width: min(100%, 1040px);
+  margin: clamp(38px, 6vw, 68px) auto 0;
+}
+
+@keyframes aant-hero-nod {
+  40% { transform: translateY(-3px) rotate(-5deg); }
+  70% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aant-hero-character {
+    animation: aant-hero-nod 850ms 240ms ease-in-out;
+  }
+}
+
+/* Preserve server-rendered content; CSS owns these reveals before and after hydration. */
+@keyframes aant-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-aant-intro] { animation: aant-enter 650ms cubic-bezier(.2,.75,.25,1) both; }
+  .aant-hero-actions { animation-delay: 80ms; }
+  @supports (animation-timeline: view()) {
+    [data-aant-reveal], [data-aant-split] {
+      animation: aant-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}

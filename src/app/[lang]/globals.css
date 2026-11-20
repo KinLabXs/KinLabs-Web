@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-paper: #f4f4f1;
+  --color-muted: #a3a39f;
+  --color-dim: #8a8a86;
+  --color-faint: #6f6f6b;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-panel: #050505;
+  --color-aant: #1fd1ff;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@utility gutter {
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Display type: Geist ExtraLight with tight tracking. */
+@utility headline {
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+@utility card {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  transition: border-color 0.3s;
+  &:hover {
+    border-color: rgb(255 255 255 / 0.28);
+  }
+}
+
+@utility hatch {
+  background: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 11px);
+}
+
+@utility link-underline {
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  padding-bottom: 4px;
+  transition: border-color 0.3s;
+  &:hover {
+    border-color: #fff;
+  }
+}
+
+html,
+body {
+  background: #000;
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-paper);
+  color: #000;
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  transition: background-color 0.3s, color 0.3s;
+  &:hover {
+    background: var(--color-paper);
+    color: #000;
+  }
+}
+
+@utility btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  background: var(--color-paper);
+  color: #000;
+  transition: background-color 0.3s;
+  &:hover {
+    background: #fff;
+  }
+}
+
+/* ---- Ambient motion for mockups (CSS only, no JS cost) ---- */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+@keyframes scan { from { top: 6%; } to { top: 92%; } }
+@keyframes line-in { 0%, 8% { opacity: 0; transform: translateX(-6px); } 16%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes chip { 0%, 100% { border-color: rgb(255 255 255 / 0.08); } 12% { border-color: rgb(107 213 173 / 0.6); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes strike { 0%, 40% { opacity: 1; } 60%, 100% { opacity: 0.35; } }
+
+.float { animation: float 7s ease-in-out infinite; transform: rotate(var(--r, 0deg)); }
+.mock-dot { animation: blink 1.2s ease-in-out infinite; }
+.mock-scan { animation: scan 2.6s ease-in-out infinite alternate; }
+.mock-line { opacity: 0; animation: line-in 5s ease-out infinite; }
+.mock-chip { animation: chip 2.8s ease-in-out infinite; }
+.mock-grow { transform-origin: left; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.mock-strike { animation: strike 3s ease-in-out infinite alternate; }
+
+/* ---- Typewriter caret for [data-type] ---- */
+@keyframes caret { 50% { opacity: 0; } }
+.typing::after { content: "▍"; margin-left: 2px; color: var(--color-paper); animation: caret 0.8s steps(1) infinite; }
+
+/* ---- Hero headline (x.ai pattern) ---- */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(45%) rotateX(-40deg); }
+}
+@keyframes letter-in {
+  from { opacity: 0; filter: blur(4px); transform: translateY(14px); }
+}
+@keyframes letter-out {
+  to { opacity: 0; filter: blur(4px); transform: translateY(-14px); }
+}
+@keyframes shimmer {
+  from { background-position: 150% 50%; }
+  to { background-position: -150% 50%; }
+}
+.word-in { animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 90ms + 150ms); transform-origin: 50% 100%; }
+.letter-in { display: inline-block; animation: letter-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 35ms); }
+.letter-out { display: inline-block; animation: letter-out 0.35s ease-in both; animation-delay: calc(var(--i) * 18ms); }
+/* Brand sweep: dim rail, then teal → gold → paper light passes once per word. */
+.hero-shimmer {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.18) 0%, rgb(255 255 255 / 0.18) 35%, #6bd5ad 42%, #f2c66d 50%, #f4f4f1 56%, rgb(255 255 255 / 0.18) 65%, rgb(255 255 255 / 0.18) 100%);
+  background-size: 300% 100%;
+  background-position: 150% 50%;
+  animation: shimmer 3s linear 0.4s both;
+}
+
+/* ---- Aant: Luna/Sol toggle vignette & character micro-motion ---- */
+@keyframes mode-thumb { 0%, 45% { transform: translateX(0); } 55%, 100% { transform: translateX(100%); } }
+@keyframes mode-fade { 0%, 45% { opacity: 1; transform: scale(1); } 55%, 100% { opacity: 0.2; transform: scale(0.85); } }
+@keyframes aant-blink { 0%, 88%, 94%, 100% { transform: scaleY(1); } 91%, 97% { transform: scaleY(0.1); } }
+@keyframes aant-twinkle { 0%, 100% { opacity: 0.82; transform: scale(0.92) rotate(0deg); } 50% { opacity: 1; transform: scale(1.14) rotate(8deg); } }
+@keyframes aant-z1 { 0% { opacity: 0; transform: translate(0, 4px) scale(0.75); } 30%, 70% { opacity: 0.95; } 100% { opacity: 0; transform: translate(5px, -11px) scale(1.05); } }
+@keyframes aant-z2 { 0% { opacity: 0; transform: translate(0, 4px) scale(0.75); } 30%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(7px, -14px) scale(1.1); } }
+@keyframes aant-burst { 0%, 100% { opacity: 0.5; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes aant-sway-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+@keyframes aant-sway-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+@keyframes aant-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(2px) scale(1.04, 0.96); } 55% { transform: translateY(-14px) scale(0.97, 1.04); } 80% { transform: translateY(-4px) scale(1.01, 0.99); } }
+@keyframes aant-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-5px) scale(1.035, 0.97); } }
+@keyframes aant-cock { 0%, 100% { transform: translateY(0) rotate(-3deg); } 35% { transform: translateY(-10px) rotate(6deg); } 70% { transform: translateY(-5px) rotate(-5deg); } }
+@keyframes aant-type { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-6px) rotate(-2deg); } 50% { transform: translateY(-2px) rotate(1.5deg); } 75% { transform: translateY(-8px) rotate(-1deg); } }
+@keyframes aant-q-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(7deg); } }
+@keyframes aant-screen-glow { 0%, 100% { opacity: 0.32; } 50% { opacity: 0.72; } }
+@keyframes aant-msg-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.mode-thumb { animation: mode-thumb 4s ease-in-out infinite alternate; }
+.mode-moon { color: #7eeeff; animation: mode-fade 4s ease-in-out infinite alternate; }
+.mode-sun { color: #f2c66d; animation: mode-fade 4s ease-in-out infinite alternate-reverse; }
+.aant-blink { transform-box: fill-box; transform-origin: center; animation: aant-blink 4.4s ease-in-out infinite; }
+.aant-twinkle { transform-box: fill-box; transform-origin: center; animation: aant-twinkle 2.4s ease-in-out infinite; }
+.aant-z1 { transform-box: fill-box; transform-origin: center; animation: aant-z1 2.8s ease-in-out infinite; }
+.aant-z2 { transform-box: fill-box; transform-origin: center; animation: aant-z2 2.8s ease-in-out 0.9s infinite; }
+.aant-burst { transform-box: fill-box; transform-origin: center; animation: aant-burst 1.9s ease-in-out infinite; }
+.aant-sway-l { transform-box: fill-box; transform-origin: 72% 10%; animation: aant-sway-l 3.6s ease-in-out infinite; }
+.aant-sway-r { transform-box: fill-box; transform-origin: 28% 10%; animation: aant-sway-r 3.6s ease-in-out infinite; }
+.aant-hop { animation: aant-hop 3.4s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
+.aant-breathe { animation: aant-breathe 4.6s ease-in-out infinite; }
+.aant-cock { animation: aant-cock 4.2s ease-in-out infinite; }
+.aant-type { animation: aant-type 2.6s ease-in-out infinite; }
+.aant-q-bob { transform-box: fill-box; transform-origin: center; animation: aant-q-bob 2.6s ease-in-out infinite; }
+.aant-screen-glow { animation: aant-screen-glow 1.8s ease-in-out infinite; }
+.aant-msg-in { animation: aant-msg-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-thumb, .mode-moon, .mode-sun { animation: none; }
+  .aant-blink, .aant-twinkle, .aant-z1, .aant-z2, .aant-burst, .aant-sway-l, .aant-sway-r, .aant-hop, .aant-breathe, .aant-cock, .aant-type, .aant-q-bob, .aant-screen-glow, .aant-msg-in { animation: none; }
+  .word-in, .letter-in, .letter-out, .hero-shimmer { animation: none; }
+  .float, .mock-dot, .mock-scan, .mock-line, .mock-chip, .mock-grow, .mock-strike { animation: none; opacity: 1; }
+}
+
+/* Hide animated elements before GSAP takes over, only when JS and motion are on,
+   so no-JS and reduced-motion visitors always see the content. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro],
+  [data-reveal],
+  [data-split],
+  [data-type] {
+    visibility: hidden;
+  }
+}
