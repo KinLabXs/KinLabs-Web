@@ -1,4 +1,5 @@
 import { AppDemo } from "@/features/aant/AppDemo";
+import { asset } from "@/image-loader";
 import { AantBot, BotCharacters } from "@/features/aant/Bots";
 import { FeatureMock } from "@/features/aant/FeatureMock";
 import "@/features/aant/hero.css";
@@ -60,7 +61,7 @@ export default async function AantPage() {
 
       {/* Product recording */}
       <section id="demo" className="gutter scroll-mt-24">
-        <VideoBand src="/video/aant-demo.mp4" poster="/video/aant-demo-poster.jpg" copy={aant.video} />
+        <VideoBand src={asset("/video/aant-demo.mp4")} poster={asset("/video/aant-demo-poster.jpg")} copy={aant.video} />
       </section>
 
       {/* Features 2×2 */}

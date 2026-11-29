@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/features/motion/SmoothScroll";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { site } from "@/site";
+import { asset } from "@/image-loader";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], weight: ["200", "300", "400", "500"] });
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    icons: { icon: "/kinlabs.png" },
+    icons: { icon: asset("/kinlabs.png") },
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
   };
 }
